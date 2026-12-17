@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -77,13 +77,87 @@ ol.steps b{color:var(--text)}
 footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14px}
 @media (max-width:600px){.shots img{width:190px}.hero{padding-top:56px}}
 .faq{display:grid;gap:10px;max-width:46em}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--muted);margin-top:8px;font-size:16px}
+
+/* ---------- motion ---------- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#5ac8fa,#0a84ff,#bf5af2);z-index:20}
+nav{transition:padding .25s,box-shadow .25s}
+nav.sm{padding-top:8px;padding-bottom:8px;box-shadow:0 8px 30px #0003}
+.hero{position:relative}
+html,body{overflow-x:clip}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:360px;height:360px;background:#0a84ff;left:-80px;top:20px}
+.o2{width:300px;height:300px;background:#bf5af2;right:-60px;top:120px;animation-delay:-5s}
+.o3{width:240px;height:240px;background:#5ac8fa;left:40%;top:300px;opacity:.3;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.hero img.logo{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(26px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.15s + var(--i)*.07s)}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p,.hero .cta{opacity:0;animation:up .9s .75s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .cta{animation-delay:.95s}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover:after{transform:translateX(120%)}
+.shots img{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.shots img:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 30px 70px #0a84ff44}
+.shots img{animation:bob 6s ease-in-out infinite}
+.shots img:nth-child(2){animation-delay:-1.5s}.shots img:nth-child(3){animation-delay:-3s}.shots img:nth-child(4){animation-delay:-4.5s}
+@keyframes bob{50%{translate:0 -8px}}
+.card{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px #0a84ff22}
+.ico{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .ico{transform:scale(1.18) rotate(-6deg)}
+.sec li{opacity:0;transform:translateX(-14px);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.sec.in li{opacity:1;transform:none}
+.sec li:nth-child(2){transition-delay:.12s}.sec li:nth-child(3){transition-delay:.24s}.sec li:nth-child(4){transition-delay:.36s}
+.sec li:before{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1) .3s;display:inline-block}
+.sec.in li:before{transform:scale(1)}
+.nojs .sec li,.nojs .sec li:before{opacity:1;transform:none}
+.note{animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px #ff9f0a14}}
+.faq details{transition:border-color .25s,background .25s}
+.faq details[open]{border-color:var(--accent)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:22px;color:var(--accent);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+/* live demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:34px;padding:16px;box-shadow:0 30px 80px #0a84ff22}
+.ph-head{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.ph-head small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.ph-head .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#bf5af2,#0a84ff)}
+.chat{height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px 4px 6px;overflow:hidden}
+.b{max-width:80%;padding:9px 14px;border-radius:20px;font-size:15px;line-height:1.35;opacity:0;transform:translateY(14px) scale(.9);transform-origin:var(--o,left bottom);transition:opacity .4s,transform .4s cubic-bezier(.3,1.5,.5,1),filter .9s,max-height .6s}
+.b.them{align-self:flex-start;background:var(--line);--o:left bottom}
+.b.me{align-self:flex-end;background:linear-gradient(#2b95ff,#0a84ff);color:#fff;--o:right bottom}
+.b.show{opacity:1;transform:none}
+.b.gone{opacity:0;transform:scale(.8) translateY(-10px);filter:blur(10px)}
+.b .t{display:flex;align-items:center;gap:4px;font-size:11px;opacity:.65;margin-top:3px}
+.dots{align-self:flex-start;background:var(--line);padding:12px 14px;border-radius:20px;display:none;gap:4px}
+.dots.show{display:flex}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{40%{transform:translateY(-4px);opacity:.4}}
+.cipher{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);text-align:center;padding:8px;border-radius:12px;background:var(--bg);margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cipher b{color:var(--accent)}
+.demo h2{margin-bottom:10px}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+ .js .rv,.hero h1 .w,.hero p,.hero .cta,.sec li,.sec li:before,.b{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+ .orb,.hero img.logo,.shots img,.note,.dots i{animation:none!important}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a class="brand" href="#"><img src="img/icon-192.png" alt="">Ghostline</a><a class="btn" href="https://ghostline-one-bay.vercel.app">Open app</a></nav>
+<div class="progress" id="pg"></div>
+<nav aria-label="Main" id="nav"><a class="brand" href="#"><img src="img/icon-192.png" alt="">Ghostline</a><a class="btn" href="https://ghostline-one-bay.vercel.app">Open app</a></nav>
 
 <main>
 <header class="hero wrap">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
   <img class="logo" src="img/icon-192.png" alt="Ghostline logo">
   <h1>Ghostline Messenger. Chat that stays between you.</h1>
   <p>Ghostline is a free private messenger with end-to-end encryption and messages that destroy themselves. No phone number. No ads. Not even we can read your chats.</p>
@@ -96,24 +170,39 @@ footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14p
   <img src="img/09-group-chat.webp" alt="A group chat" loading="lazy">
 </div>
 
-<section class="wrap" id="features">
-  <h2>Everything you need. Nothing you don't.</h2>
-  <p class="lead">A clean, Apple-style design with light and dark modes, built to feel like a native app.</p>
-  <div class="grid">
-    <div class="card"><div class="ico">🔒</div><h3>End-to-end encrypted</h3><p>DMs and groups are encrypted on your device. Photos, files and file names too.</p></div>
-    <div class="card"><div class="ico">⏳</div><h3>Self-destructing</h3><p>Pick 1 hour, 24 hours or 7 days. Expired messages are wiped from everyone's chat.</p></div>
-    <div class="card"><div class="ico">🤝</div><h3>Friends-only DMs</h3><p>Nobody can message you until you accept their request. Find people by @username.</p></div>
-    <div class="card"><div class="ico">👥</div><h3>Group chats</h3><p>Create groups from your friends, with an admin who manages members.</p></div>
-    <div class="card"><div class="ico">✓✓</div><h3>Receipts and typing</h3><p>See when messages are read and when a friend is typing.</p></div>
-    <div class="card"><div class="ico">📞</div><h3>Voice and video calls</h3><p>Ring a friend, with a clean call screen and a recent-calls list.</p></div>
-    <div class="card"><div class="ico">😀</div><h3>React and reply</h3><p>Tap a message to react, reply with a quote, copy or delete it for everyone.</p></div>
-    <div class="card"><div class="ico">🌙</div><h3>Light and dark</h3><p>Follows your phone, or switch whenever you like.</p></div>
+
+<section class="wrap" id="demo">
+  <div class="demo">
+    <div class="rv">
+      <h2>Watch a message vanish.</h2>
+      <p class="lead" style="margin-bottom:18px">Messages are scrambled before they leave your phone, shown only to your friend, and wiped when the timer runs out. This is a looping demo of what that feels like.</p>
+      <div class="cipher" id="cipher" aria-hidden="true"><b>on the server:</b> ••••••••••••</div>
+    </div>
+    <div class="phone rv" style="--d:.15s" aria-label="Animated chat demo">
+      <div class="ph-head"><div class="av"></div><div>Sam<small>🔒 end-to-end encrypted</small></div></div>
+      <div class="chat" id="chat" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="security">
+<section class="wrap" id="features">
+  <h2 class="rv">Everything you need. Nothing you don't.</h2>
+  <p class="lead rv">A clean, Apple-style design with light and dark modes, built to feel like a native app.</p>
+  <div class="grid">
+    <div class="card rv" style="--d:0.00s"><div class="ico">🔒</div><h3>End-to-end encrypted</h3><p>DMs and groups are encrypted on your device. Photos, files and file names too.</p></div>
+    <div class="card rv" style="--d:0.08s"><div class="ico">⏳</div><h3>Self-destructing</h3><p>Pick 1 hour, 24 hours or 7 days. Expired messages are wiped from everyone's chat.</p></div>
+    <div class="card rv" style="--d:0.16s"><div class="ico">🤝</div><h3>Friends-only DMs</h3><p>Nobody can message you until you accept their request. Find people by @username.</p></div>
+    <div class="card rv" style="--d:0.24s"><div class="ico">👥</div><h3>Group chats</h3><p>Create groups from your friends, with an admin who manages members.</p></div>
+    <div class="card rv" style="--d:0.00s"><div class="ico">✓✓</div><h3>Receipts and typing</h3><p>See when messages are read and when a friend is typing.</p></div>
+    <div class="card rv" style="--d:0.08s"><div class="ico">📞</div><h3>Voice and video calls</h3><p>Ring a friend, with a clean call screen and a recent-calls list.</p></div>
+    <div class="card rv" style="--d:0.16s"><div class="ico">😀</div><h3>React and reply</h3><p>Tap a message to react, reply with a quote, copy or delete it for everyone.</p></div>
+    <div class="card rv" style="--d:0.24s"><div class="ico">🌙</div><h3>Light and dark</h3><p>Follows your phone, or switch whenever you like.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="security" data-watch>
   <div class="wrap">
-    <h2>Privacy you can check.</h2>
+    <h2 class="rv">Privacy you can check.</h2>
     <p class="lead">Ghostline doesn't ask you to trust it. The server only stores scrambled data it has no key for.</p>
     <ul>
       <li><b>Your keys stay on your device.</b> Each account makes its own key pair. The private key never leaves your phone unencrypted.</li>
@@ -126,19 +215,19 @@ footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14p
 </section>
 
 <section class="wrap" id="install">
-  <h2>Install it in seconds.</h2>
+  <h2 class="rv">Install it in seconds.</h2>
   <p class="lead">It's a web app that installs like a real one. No app store, and it's free.</p>
   <div class="grid">
-    <div class="card"><h3>iPhone and iPad</h3><ol class="steps"><li>Open the app in <b>Safari</b></li><li>Tap <b>Share</b></li><li>Choose <b>Add to Home Screen</b></li></ol></div>
-    <div class="card"><h3>Android</h3><ol class="steps"><li>Open the app in <b>Chrome</b></li><li>Tap the <b>⋮</b> menu</li><li>Choose <b>Install app</b></li></ol></div>
-    <div class="card"><h3>Computer</h3><ol class="steps"><li>Open the app in Chrome or Edge</li><li>Click the <b>install icon</b> in the address bar</li></ol></div>
+    <div class="card rv"><h3>iPhone and iPad</h3><ol class="steps"><li>Open the app in <b>Safari</b></li><li>Tap <b>Share</b></li><li>Choose <b>Add to Home Screen</b></li></ol></div>
+    <div class="card rv" style="--d:.1s"><h3>Android</h3><ol class="steps"><li>Open the app in <b>Chrome</b></li><li>Tap the <b>⋮</b> menu</li><li>Choose <b>Install app</b></li></ol></div>
+    <div class="card rv" style="--d:.2s"><h3>Computer</h3><ol class="steps"><li>Open the app in Chrome or Edge</li><li>Click the <b>install icon</b> in the address bar</li></ol></div>
   </div>
   <div class="cta" style="margin-top:34px"><a class="btn" href="https://ghostline-one-bay.vercel.app">Open Ghostline</a></div>
-  <div class="desk"><img src="img/13-desktop.webp" alt="Ghostline on a computer" loading="lazy"></div>
+  <div class="desk rv"><img src="img/13-desktop.webp" alt="Ghostline on a computer" loading="lazy"></div>
 </section>
 
 <section class="wrap" id="faq">
-  <h2>Ghostline Messenger FAQ</h2>
+  <h2 class="rv">Ghostline Messenger FAQ</h2>
   <div class="faq">
     <details open><summary>What is Ghostline Messenger?</summary><p>Ghostline is a free private messaging app with end-to-end encrypted direct messages and group chats, self-destructing messages, read receipts, voice and video calls, and light and dark modes.</p></details>
     <details><summary>Is Ghostline end-to-end encrypted?</summary><p>Yes. Direct messages and group chats are encrypted on your device with ECDH P-256, HKDF and AES-256-GCM, so the server only stores ciphertext. The public room called The Void and voice and video calls are not end-to-end encrypted.</p></details>
@@ -150,5 +239,49 @@ footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14p
 </main>
 
 <footer>Ghostline Messenger, made by Advaith Avinash · Free forever on the Firebase and Vercel free tiers</footer>
+<script>
+(function(){
+var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+h.classList.remove('nojs');h.classList.add('js');
+// split the headline into words for a staggered entrance
+var t=d.querySelector('.hero h1');
+if(t&&!rm){var words=t.textContent.trim().split(/\s+/);t.setAttribute('aria-label',t.textContent.trim());t.innerHTML=words.map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+'</span>'}).join(' ');}
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+d.querySelectorAll('.rv,[data-watch]').forEach(function(el){io.observe(el)});
+// nav shrink + progress bar
+var nav=d.getElementById('nav'),pg=d.getElementById('pg');
+function sc(){var y=scrollY,m=h.scrollHeight-innerHeight;nav.classList.toggle('sm',y>30);pg.style.transform='scaleX('+(m>0?y/m:0)+')'}
+addEventListener('scroll',sc,{passive:true});sc();
+// scripted chat demo
+var chat=d.getElementById('chat'),cipher=d.getElementById('cipher');
+if(chat){
+ var script=[['them','are we still on for saturday?'],['me','yes! the plan is in the usual place'],['them','perfect. delete this after, ok?'],['me','already on a 1 hour timer ⏳']];
+ var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ var rnd=function(n){var c='AaBbCcDdEeFfGgHhJjKkMmNnPpQqRrSsTtUuVvWwXxYyZz23456789+/',o='';while(n--)o+=c[Math.random()*c.length|0];return o};
+ var run=async function(){
+  while(true){
+   chat.innerHTML='';cipher.innerHTML='<b>on the server:</b> ••••••••••••';
+   var dots=d.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';
+   var els=[];
+   for(var i=0;i<script.length;i++){
+    var who=script[i][0];
+    if(who==='them'){chat.appendChild(dots);dots.classList.add('show');await wait(900);dots.classList.remove('show');chat.removeChild(dots)}
+    else await wait(700);
+    var b=d.createElement('div');b.className='b '+who;b.innerHTML=script[i][1]+'<div class="t">🔒 '+(who==='me'?'✓✓ ':'')+'1h</div>';
+    chat.appendChild(b);els.push(b);requestAnimationFrame(function(x){return function(){requestAnimationFrame(function(){x.classList.add('show')})}}(b));
+    cipher.innerHTML='<b>on the server:</b> '+rnd(28);
+    await wait(1100);
+   }
+   await wait(1500);
+   for(var j=0;j<els.length;j++){els[j].classList.add('gone');cipher.innerHTML='<b>on the server:</b> deleted';await wait(450)}
+   await wait(1400);
+  }
+ };
+ if(rm){chat.innerHTML='<div class="b them show">are we still on for saturday?</div><div class="b me show">yes! the plan is in the usual place</div>'}
+ else{var started=false;new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;run();o.disconnect()}},{threshold:.3}).observe(chat)}
+}
+})();
+</script>
 </body>
 </html>
