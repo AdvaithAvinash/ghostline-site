@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostline: private, end-to-end encrypted, self-destructing chat</title>
+<meta name="description" content="Ghostline is a free private messenger with end-to-end encryption, self-destructing messages, friends-only DMs, group chats, read receipts and video calls. Install it on Android or iPhone from your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghostline: private, end-to-end encrypted, self-destructing chat">
+<meta property="og:description" content="Messages only you and your friends can read, that vanish when you say so. Free.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ghostline","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Advaith Avinash"}}</script>
+<style>
+:root{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--text:#fff;--muted:#98989f;--accent:#0a84ff;--glass:#000000b3}
+@media (prefers-color-scheme:light){:root{--bg:#f5f5f7;--card:#fff;--line:#e5e5ea;--text:#1d1d1f;--muted:#6e6e73;--accent:#007aff;--glass:#f5f5f7b3}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:var(--accent);text-decoration:none}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100vw - 1040px)/2));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:84px 20px 40px}
+.hero img.logo{width:104px;height:104px;border-radius:26px;box-shadow:0 20px 60px #0a84ff55;margin-bottom:26px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:14ch;margin:0 auto 18px}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.shots{display:flex;gap:18px;justify-content:safe center;margin:56px auto 0;padding:8px 20px 40px;overflow-x:auto;scroll-snap-type:x mandatory}
+.shots img{width:230px;flex:none;border-radius:30px;border:1px solid var(--line);box-shadow:0 20px 50px #0006;scroll-snap-align:center}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px;font-weight:800}
+.lead{color:var(--muted);max-width:40em;margin-bottom:34px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card h3{font-size:18px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15.5px}
+.ico{width:44px;height:44px;border-radius:12px;background:#0a84ff22;color:var(--accent);display:grid;place-items:center;font-size:22px}
+.sec{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec ul{list-style:none;padding:0;display:grid;gap:12px;max-width:46em}
+.sec li{padding-left:30px;position:relative;color:var(--muted)}
+.sec li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.sec li b{color:var(--text)}
+.note{margin-top:22px;padding:16px 18px;border-radius:16px;background:#ff9f0a1a;border:1px solid #ff9f0a55;color:var(--text);font-size:15px;max-width:46em}
+.desk{margin:34px auto 0;max-width:900px}
+.desk img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 70px #0006}
+ol.steps{padding-left:22px;display:grid;gap:8px;color:var(--muted)}
+ol.steps b{color:var(--text)}
+footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:600px){.shots img{width:190px}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#"><img src="img/icon-192.png" alt="">Ghostline</a><a class="btn" href="https://ghostline-one-bay.vercel.app">Open app</a></nav>
+
+<header class="hero wrap">
+  <img class="logo" src="img/icon-192.png" alt="Ghostline logo">
+  <h1>Chat that stays between you.</h1>
+  <p>Ghostline is a free messenger with end-to-end encryption and messages that destroy themselves. No phone number. No ads. Not even we can read your chats.</p>
+  <div class="cta"><a class="btn" href="https://ghostline-one-bay.vercel.app">Open Ghostline</a><a class="btn ghost" href="#install">Install on your phone</a></div>
+</header>
+<div class="shots" aria-label="App screenshots">
+  <img src="img/00b-encryption.webp" alt="Encryption set-up screen" loading="lazy">
+  <img src="img/04-direct-chat.webp" alt="A private chat with read receipts" loading="lazy">
+  <img src="img/06-delete-menu.webp" alt="Reactions, reply and delete options" loading="lazy">
+  <img src="img/09-group-chat.webp" alt="A group chat" loading="lazy">
+</div>
+
+<section class="wrap" id="features">
+  <h2>Everything you need. Nothing you don't.</h2>
+  <p class="lead">A clean, Apple-style design with light and dark modes, built to feel like a native app.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🔒</div><h3>End-to-end encrypted</h3><p>DMs and groups are encrypted on your device. Photos, files and file names too.</p></div>
+    <div class="card"><div class="ico">⏳</div><h3>Self-destructing</h3><p>Pick 1 hour, 24 hours or 7 days. Expired messages are wiped from everyone's chat.</p></div>
+    <div class="card"><div class="ico">🤝</div><h3>Friends-only DMs</h3><p>Nobody can message you until you accept their request. Find people by @username.</p></div>
+    <div class="card"><div class="ico">👥</div><h3>Group chats</h3><p>Create groups from your friends, with an admin who manages members.</p></div>
+    <div class="card"><div class="ico">✓✓</div><h3>Receipts and typing</h3><p>See when messages are read and when a friend is typing.</p></div>
+    <div class="card"><div class="ico">📞</div><h3>Voice and video calls</h3><p>Ring a friend, with a clean call screen and a recent-calls list.</p></div>
+    <div class="card"><div class="ico">😀</div><h3>React and reply</h3><p>Tap a message to react, reply with a quote, copy or delete it for everyone.</p></div>
+    <div class="card"><div class="ico">🌙</div><h3>Light and dark</h3><p>Follows your phone, or switch whenever you like.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="security">
+  <div class="wrap">
+    <h2>Privacy you can check.</h2>
+    <p class="lead">Ghostline doesn't ask you to trust it. The server only stores scrambled data it has no key for.</p>
+    <ul>
+      <li><b>Your keys stay on your device.</b> Each account makes its own key pair. The private key never leaves your phone unencrypted.</li>
+      <li><b>Standard building blocks.</b> ECDH P-256 key agreement, HKDF and AES-256-GCM through the browser's built-in WebCrypto. No custom cryptography.</li>
+      <li><b>Spot interception.</b> Compare the security code on a friend's profile. If you both see the same number, nobody is in the middle.</li>
+      <li><b>Restore on a new phone</b> with your passphrase. We can't reset it, which is the point.</li>
+    </ul>
+    <div class="note"><b>Honest limits.</b> The Void public room isn't encrypted. Voice and video calls aren't end-to-end encrypted. Who talks to whom and when is visible to the server. If you forget your passphrase, old private messages can't be recovered.</div>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Install it in seconds.</h2>
+  <p class="lead">It's a web app that installs like a real one. No app store, and it's free.</p>
+  <div class="grid">
+    <div class="card"><h3>iPhone and iPad</h3><ol class="steps"><li>Open the app in <b>Safari</b></li><li>Tap <b>Share</b></li><li>Choose <b>Add to Home Screen</b></li></ol></div>
+    <div class="card"><h3>Android</h3><ol class="steps"><li>Open the app in <b>Chrome</b></li><li>Tap the <b>⋮</b> menu</li><li>Choose <b>Install app</b></li></ol></div>
+    <div class="card"><h3>Computer</h3><ol class="steps"><li>Open the app in Chrome or Edge</li><li>Click the <b>install icon</b> in the address bar</li></ol></div>
+  </div>
+  <div class="cta" style="margin-top:34px"><a class="btn" href="https://ghostline-one-bay.vercel.app">Open Ghostline</a></div>
+  <div class="desk"><img src="img/13-desktop.webp" alt="Ghostline on a computer" loading="lazy"></div>
+</section>
+
+<footer>Made by Advaith Avinash · Free forever on the Firebase and Vercel free tiers</footer>
+</body>
+</html>
