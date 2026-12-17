@@ -3,17 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghostline: private, end-to-end encrypted, self-destructing chat</title>
-<meta name="description" content="Ghostline is a free private messenger with end-to-end encryption, self-destructing messages, friends-only DMs, group chats, read receipts and video calls. Install it on Android or iPhone from your browser.">
+<title>Ghostline Messenger: private, end-to-end encrypted, self-destructing chat app</title>
+<meta name="description" content="Ghostline Messenger is a free private chat app with end-to-end encryption, self-destructing messages, friends-only DMs, group chats, video calls and dark mode. Install it on iPhone, Android or desktop.">
+<meta name="keywords" content="Ghostline, Ghostline messenger, Ghostline app, private messenger, encrypted chat app, self-destructing messages, end-to-end encryption, secure messaging, free messenger">
+<meta name="author" content="Advaith Avinash">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://advaithavinash.github.io/ghostline-site/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ghostline: private, end-to-end encrypted, self-destructing chat">
-<meta property="og:description" content="Messages only you and your friends can read, that vanish when you say so. Free.">
-<meta property="og:image" content="img/og.png">
+<meta property="og:site_name" content="Ghostline Messenger">
+<meta property="og:url" content="https://advaithavinash.github.io/ghostline-site/">
+<meta property="og:title" content="Ghostline Messenger: private, end-to-end encrypted, self-destructing chat">
+<meta property="og:description" content="Messages only you and your friends can read, that vanish when you say so. Free, no phone number.">
+<meta property="og:image" content="https://advaithavinash.github.io/ghostline-site/img/og.png">
+<meta property="og:image:alt" content="Ghostline Messenger logo and app screenshots">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ghostline","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Advaith Avinash"}}</script>
+<meta name="twitter:title" content="Ghostline Messenger: private, end-to-end encrypted chat">
+<meta name="twitter:description" content="Free private messenger with end-to-end encryption and self-destructing messages.">
+<meta name="twitter:image" content="https://advaithavinash.github.io/ghostline-site/img/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://advaithavinash.github.io/ghostline-site/#site","url":"https://advaithavinash.github.io/ghostline-site/","name":"Ghostline Messenger","alternateName":["Ghostline","Ghostline app"],"inLanguage":"en"},
+{"@type":"SoftwareApplication","@id":"https://advaithavinash.github.io/ghostline-site/#app","name":"Ghostline Messenger","alternateName":"Ghostline","url":"https://ghostline-one-bay.vercel.app","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux, Web","description":"A free private messenger with end-to-end encryption, self-destructing messages, friends-only DMs, group chats and video calls.","image":"https://advaithavinash.github.io/ghostline-site/img/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Advaith Avinash"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Ghostline Messenger?","acceptedAnswer":{"@type":"Answer","text":"Ghostline is a free private messaging app with end-to-end encrypted direct messages and group chats, self-destructing messages, read receipts, voice and video calls, and light and dark modes."}},
+{"@type":"Question","name":"Is Ghostline end-to-end encrypted?","acceptedAnswer":{"@type":"Answer","text":"Yes. Direct messages and group chats are encrypted on your device with ECDH P-256, HKDF and AES-256-GCM, so the server only stores ciphertext. The public room called The Void and voice and video calls are not end-to-end encrypted."}},
+{"@type":"Question","name":"Is Ghostline free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ghostline is free, has no ads and does not need a phone number."}},
+{"@type":"Question","name":"How do I install Ghostline on iPhone or Android?","acceptedAnswer":{"@type":"Answer","text":"Open the app in Safari on iPhone and choose Share, then Add to Home Screen. On Android open it in Chrome and choose Install app."}},
+{"@type":"Question","name":"Do Ghostline messages disappear?","acceptedAnswer":{"@type":"Answer","text":"Yes. You choose 1 hour, 24 hours or 7 days, and expired messages are removed for everyone."}}
+]}]}</script>
 <style>
 :root{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--text:#fff;--muted:#98989f;--accent:#0a84ff;--glass:#000000b3}
 @media (prefers-color-scheme:light){:root{--bg:#f5f5f7;--card:#fff;--line:#e5e5ea;--text:#1d1d1f;--muted:#6e6e73;--accent:#007aff;--glass:#f5f5f7b3}}
@@ -30,7 +50,7 @@ nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-cont
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .hero{text-align:center;padding:84px 20px 40px}
 .hero img.logo{width:104px;height:104px;border-radius:26px;box-shadow:0 20px 60px #0a84ff55;margin-bottom:26px}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:14ch;margin:0 auto 18px}
+h1{font-size:clamp(34px,6.2vw,60px);line-height:1.06;letter-spacing:-.04em;font-weight:800;max-width:17ch;margin:0 auto 18px}
 .hero p{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:0 auto 30px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .shots{display:flex;gap:18px;justify-content:safe center;margin:56px auto 0;padding:8px 20px 40px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -55,15 +75,17 @@ ol.steps{padding-left:22px;display:grid;gap:8px;color:var(--muted)}
 ol.steps b{color:var(--text)}
 footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14px}
 @media (max-width:600px){.shots img{width:190px}.hero{padding-top:56px}}
+.faq{display:grid;gap:10px;max-width:46em}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--muted);margin-top:8px;font-size:16px}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="#"><img src="img/icon-192.png" alt="">Ghostline</a><a class="btn" href="https://ghostline-one-bay.vercel.app">Open app</a></nav>
+<nav aria-label="Main"><a class="brand" href="#"><img src="img/icon-192.png" alt="">Ghostline</a><a class="btn" href="https://ghostline-one-bay.vercel.app">Open app</a></nav>
 
+<main>
 <header class="hero wrap">
   <img class="logo" src="img/icon-192.png" alt="Ghostline logo">
-  <h1>Chat that stays between you.</h1>
-  <p>Ghostline is a free messenger with end-to-end encryption and messages that destroy themselves. No phone number. No ads. Not even we can read your chats.</p>
+  <h1>Ghostline Messenger. Chat that stays between you.</h1>
+  <p>Ghostline is a free private messenger with end-to-end encryption and messages that destroy themselves. No phone number. No ads. Not even we can read your chats.</p>
   <div class="cta"><a class="btn" href="https://ghostline-one-bay.vercel.app">Open Ghostline</a><a class="btn ghost" href="#install">Install on your phone</a></div>
 </header>
 <div class="shots" aria-label="App screenshots">
@@ -114,6 +136,18 @@ footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:14p
   <div class="desk"><img src="img/13-desktop.webp" alt="Ghostline on a computer" loading="lazy"></div>
 </section>
 
-<footer>Made by Advaith Avinash · Free forever on the Firebase and Vercel free tiers</footer>
+<section class="wrap" id="faq">
+  <h2>Ghostline Messenger FAQ</h2>
+  <div class="faq">
+    <details open><summary>What is Ghostline Messenger?</summary><p>Ghostline is a free private messaging app with end-to-end encrypted direct messages and group chats, self-destructing messages, read receipts, voice and video calls, and light and dark modes.</p></details>
+    <details><summary>Is Ghostline end-to-end encrypted?</summary><p>Yes. Direct messages and group chats are encrypted on your device with ECDH P-256, HKDF and AES-256-GCM, so the server only stores ciphertext. The public room called The Void and voice and video calls are not end-to-end encrypted.</p></details>
+    <details><summary>Is Ghostline free?</summary><p>Yes. It is free, has no ads and does not need a phone number.</p></details>
+    <details><summary>How do I install Ghostline on iPhone or Android?</summary><p>On iPhone open the app in Safari, tap Share, then Add to Home Screen. On Android open it in Chrome and choose Install app.</p></details>
+    <details><summary>Do Ghostline messages disappear?</summary><p>Yes. You choose 1 hour, 24 hours or 7 days, and expired messages are removed for everyone.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>Ghostline Messenger, made by Advaith Avinash · Free forever on the Firebase and Vercel free tiers</footer>
 </body>
 </html>
